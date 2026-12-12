@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dating123App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo" data-page="home">Dating<span>123</span>App</a>
+
+    <nav>
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="discover">Discover</button>
+      <button class="nav-link" data-page="matches">Matches</button>
+      <button class="nav-link" data-page="messages">Messages</button>
+      <button class="nav-link" data-page="profile">Profile</button>
+      <button class="nav-link logout-button" id="logoutButton">Logout</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active-page">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">MEET SOMEONE SPECIAL</p>
+          <h1>Real connections begin with a simple hello.</h1>
+          <p>
+            Discover interesting people, create meaningful matches,
+            and start conversations on Dating123App.
+          </p>
+
+          <div class="hero-buttons">
+            <button class="primary-button" data-page="register">
+              Join Now
+            </button>
+            <button class="secondary-button" data-page="login">
+              Login
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="floating-heart">♥</div>
+          <img
+            src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80"
+            alt="Smiling woman"
+          >
+          <div class="hero-card-info">
+            <strong>Emma, 26</strong>
+            <span>● Online now</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">♥</div>
+          <h3>Find Matches</h3>
+          <p>Discover people who share your interests and lifestyle.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✦</div>
+          <h3>Be Yourself</h3>
+          <p>Create a profile that shows your real personality.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">☏</div>
+          <h3>Start Talking</h3>
+          <p>Send messages and begin meaningful conversations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER PAGE -->
+    <section id="register" class="page">
+      <div class="form-container">
+        <p class="eyebrow">CREATE YOUR ACCOUNT</p>
+        <h2>Join Dating123App</h2>
+        <p class="form-description">Create your profile and meet new people.</p>
+
+        <form id="registerForm">
+          <label for="registerName">Full name</label>
+          <input type="text" id="registerName" placeholder="Enter your name" required>
+
+          <label for="registerEmail">Email address</label>
+          <input type="email" id="registerEmail" placeholder="you@example.com" required>
+
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" placeholder="Create a password" required>
+
+          <label for="registerAge">Age</label>
+          <input type="number" id="registerAge" min="18" placeholder="You must be 18 or older" required>
+
+          <div class="form-row">
+            <div>
+              <label for="registerGender">Gender</label>
+              <select id="registerGender" required>
+                <option value="">Select gender</option>
+                <option>Woman</option>
+                <option>Man</option>
+                <option>Non-binary</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="preferredGender">Interested in</label>
+              <select id="preferredGender" required>
+                <option value="">Select preference</option>
+                <option>Women</option>
+                <option>Men</option>
+                <option>Everyone</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="primary-button full-width" type="submit">
+            Create Account
+          </button>
+
+          <p id="registerMessage" class="form-message"></p>
+        </form>
+
+        <p class="switch-form">
+          Already have an account?
+          <button data-page="login">Login here</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="login" class="page">
+      <div class="form-container small-form">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Login to your account</h2>
+        <p class="form-description">Continue meeting interesting people.</p>
+
+        <form id="loginForm">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required>
+
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+          <button class="primary-button full-width" type="submit">
+            Login
+          </button>
+
+          <p id="loginMessage" class="form-message"></p>
+        </form>
+
+        <p class="switch-form">
+          New to Dating123App?
+          <button data-page="register">Create an account</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- DISCOVER PAGE -->
+    <section id="discover" class="page">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DISCOVER</p>
+          <h2>People you may like</h2>
+          <p>Explore profiles and find someone interesting.</p>
+        </div>
+      </div>
+
+      <div id="profileCards" class="profile-grid"></div>
+    </section>
+
+    <!-- MATCHES PAGE -->
+    <section id="matches" class="page">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR CONNECTIONS</p>
+          <h2>Your Matches</h2>
+          <p>People who are interested in connecting with you.</p>
+        </div>
+      </div>
+
+      <div id="matchesList" class="matches-grid"></div>
+    </section>
+
+    <!-- PROFILE PAGE -->
+    <section id="profile" class="page">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR PROFILE</p>
+          <h2>Edit your profile</h2>
+          <p>Keep your information up to date.</p>
+        </div>
+      </div>
+
+      <div class="profile-editor">
+        <div class="profile-preview">
+          <img id="profileImagePreview"
+               src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"
+               alt="Profile photo">
+
+          <label class="upload-button">
+            Upload Photo
+            <input type="file" id="profileImageInput" accept="image/*">
+          </label>
+        </div>
+
+        <form id="profileForm" class="profile-form">
+          <label for="profileName">Name</label>
+          <input type="text" id="profileName" required>
+
+          <label for="profileAge">Age</label>
+          <input type="number" id="profileAge" min="18" required>
+
+          <label for="profileBio">Biography</label>
+          <textarea id="profileBio" rows="5" placeholder="Tell people about yourself"></textarea>
+
+          <label for="profileInterests">Interests</label>
+          <input type="text" id="profileInterests" placeholder="Travel, music, food">
+
+          <button class="primary-button" type="submit">Save Profile</button>
+          <p id="profileMessage" class="form-message"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- MESSAGES PAGE -->
+    <section id="messages" class="page">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CONVERSATIONS</p>
+          <h2>Your Messages</h2>
+          <p>Start a conversation with one of your matches.</p>
+        </div>
+      </div>
+
+      <div class="messaging-layout">
+        <aside id="conversationUsers" class="conversation-users"></aside>
+
+        <div class="chat-box">
+          <div id="chatHeader" class="chat-header">
+            Select a match to start chatting
+          </div>
+
+          <div id="chatMessages" class="chat-messages">
+            <p class="empty-message">Your conversation will appear here.</p>
+          </div>
+
+          <form id="messageForm" class="message-form">
+            <input type="text" id="messageInput" placeholder="Write a message..." required>
+            <button class="primary-button" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="notification" class="notification"></div>
+
+  <footer>
+    <p>© 2026 Dating123App. Made for meaningful connections.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
